@@ -25,6 +25,7 @@ def them_vao_gio(ma_mon, so_luong):
     so_luong_hien_tai = gio_hang.get(ma_mon, 0)
     if so_luong_hien_tai + so_luong > item["con_lai"]:
         return False
+    gio_hang[ma_mon] = so_luong_hien_tai + so_luong
     return True
 
 
@@ -38,3 +39,5 @@ def thanh_toan(tien_khach_dua):
 
 if __name__ == "__main__":
     print("Đặt món căng tin")
+    print("Thêm M01 (2):", them_vao_gio("M01", 2))
+    print("Thêm M01 (1):", them_vao_gio("M01", 1))
