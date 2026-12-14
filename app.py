@@ -6,7 +6,7 @@ mon = [
     {"ma": "M03", "ten": "Trà đá", "gia": 5000, "con_lai": 20},
 ]
 
-gio_hang = {}  
+gio_hang = {}  # mã món -> số lượng trong giỏ
 
 
 def _tim_mon(ma_mon):
@@ -43,7 +43,17 @@ def xem_gio_hang():
 
 
 def thanh_toan(tien_khach_dua):
-    pass
+    if not gio_hang:
+        return -1
+    tong_tien_mon = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is not None:
+            tong_tien_mon += item["gia"] * so_luong
+    tong_phai_tra = tong_tien_mon + PHI_DONG_GOI
+    if tien_khach_dua < tong_phai_tra:
+        return -1
+    return tien_khach_dua - tong_phai_tra
 
 
 if __name__ == "__main__":
