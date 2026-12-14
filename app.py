@@ -6,11 +6,26 @@ mon = [
     {"ma": "M03", "ten": "Trà đá", "gia": 5000, "con_lai": 20},
 ]
 
-gio_hang = {}  
+gio_hang = {} 
+
+
+def _tim_mon(ma_mon):
+    for item in mon:
+        if item["ma"] == ma_mon:
+            return item
+    return None
 
 
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    if so_luong <= 0:
+        return False
+    item = _tim_mon(ma_mon)
+    if item is None:
+        return False
+    so_luong_hien_tai = gio_hang.get(ma_mon, 0)
+    if so_luong_hien_tai + so_luong > item["con_lai"]:
+        return False
+    return True
 
 
 def xem_gio_hang():
