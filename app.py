@@ -6,7 +6,7 @@ mon = [
     {"ma": "M03", "ten": "Trà đá", "gia": 5000, "con_lai": 20},
 ]
 
-gio_hang = {} 
+gio_hang = {}  
 
 
 def _tim_mon(ma_mon):
@@ -30,7 +30,16 @@ def them_vao_gio(ma_mon, so_luong):
 
 
 def xem_gio_hang():
-    pass
+    if not gio_hang:
+        return 0
+    tong_tien = 0
+    for ma_mon, so_luong in gio_hang.items():
+        item = _tim_mon(ma_mon)
+        if item is not None:
+            thanh_tien = item["gia"] * so_luong
+            tong_tien += thanh_tien
+            print(f"{item['ten']} - SL: {so_luong} - Thành tiền: {thanh_tien}")
+    return tong_tien
 
 
 def thanh_toan(tien_khach_dua):
@@ -40,4 +49,5 @@ def thanh_toan(tien_khach_dua):
 if __name__ == "__main__":
     print("Đặt món căng tin")
     print("Thêm M01 (2):", them_vao_gio("M01", 2))
-    print("Thêm M01 (1):", them_vao_gio("M01", 1))
+    print("Thêm M02 (1):", them_vao_gio("M02", 1))
+    print("Tổng tiền món:", xem_gio_hang())
